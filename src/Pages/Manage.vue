@@ -60,11 +60,11 @@ const toggleMod = async (modName: string) => {
         </div>
     </div>
     
-    <div id="mods-list" class="ata-border-small ata-border-solid">
-        <div id="mods-scroll" class="flex-column align-center ata-scrollbar gv-20 pb-20">
+    <div id="mods-list" class="ata-border-small ata-border-solid align-self-end">
+        <div id="mods-scroll" class="flex-column align-center ata-scrollbar gv-20 pb-20 mt-20">
             <div v-for="mod in orderedMods" :key="mod.uid" @click="toggleMod(mod.name)">
                 <div class="flex-column ata-option-big align-center justify-space-between pv-5 mod"
-                :class="[mod.enabled ? 'ata-border-solid' : 'ata-border-dashed', getSfondoByTipo(mod.mod_type), {'ata-shadow-big-ts': mod.enabled}]"
+                :class="[mod.enabled ? 'ata-border-solid ata-shadow-big ata-shadow-dark-ts' : 'ata-border-dashed', getSfondoByTipo(mod.mod_type)]"
                 :style="{borderColor: getAccentoByTipo(mod.mod_type), opacity: mod.enabled ? 1 : 0.5}">
                     <h2 class="ata-h2 ata-font-text" :style="{color: getAccentoByTipo(mod.mod_type)}">{{mod.name}}</h2>
                     <div class="flex-row gh-10">
@@ -79,7 +79,7 @@ const toggleMod = async (modName: string) => {
                         :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
                             <div class="flex-row align-center gh-5">
                                 <h3 class="ata-h3 ata-font-icons">download</h3>
-                                <h3 class="ata-h3 ata-font-text">38 Kbs</h3>
+                                <h3 class="ata-h3 ata-font-text">{{mod.size.toFixed(2)}} Mb</h3>
                             </div>
                         </div>
                         <div class="ata-radius-medium ph-5 pv-2"
@@ -108,13 +108,10 @@ const toggleMod = async (modName: string) => {
     width: 560px;
     height: 580px;
 
-    border-color: $dark;
     border-radius: 48px 48px 0 0;
     border-bottom: none;
     overflow: hidden;
 
-    display: flex;
-    align-self: flex-end;
     margin-bottom: -10px;
 }
 
@@ -124,8 +121,6 @@ const toggleMod = async (modName: string) => {
     overflow-y: scroll;
     overflow-x: hidden;
 
-    margin-top: 20px;
-
     &::-webkit-scrollbar-track {
         background: transparent;
         margin-top: 30px;
@@ -133,7 +128,6 @@ const toggleMod = async (modName: string) => {
 }
 
 .mod {
-    
     border-radius: 28px;
     transition: box-shadow .5s ease, opacity .5s ease;
 }

@@ -30,6 +30,8 @@ export type Mod = {
 	name: string,
 	/**  Individual files belonging to the mod (full paths, not the containing folder) */
 	files: string[],
+	/**  Total size of the mod, accounting for all files */
+	size: number,
 	/**  Whether the mod is currently active in the game folder */
 	enabled: boolean,
 	/**  Categorises what kind of assets the mod replaces */
