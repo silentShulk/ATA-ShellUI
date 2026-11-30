@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { InstallationInput, InstallationLogEntry } from '../Types/installation';
+
 const props = defineProps<{
   inputs: InstallationInput[]
   logs: InstallationLogEntry[]
