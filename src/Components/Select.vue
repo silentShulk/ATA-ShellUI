@@ -13,7 +13,7 @@ const isSelected = (name: string) => {
 
 const toggleMod = (name: string) => {
   if (isSelected(name)) {
-    selected.value.splice(selected.value.findIndex((n) => n === name))
+    selected.value.splice(selected.value.findIndex((n) => n === name), 1)
   } else {
     selected.value.push(name)
   }
