@@ -41,7 +41,7 @@ const formatInstallDate = (isoString: string): string => {
     </div>
     
     <div id="mod-list">
-        <div v-for="mod in mods" :key="mod.name" @click="toggleMod(mod.name)"
+        <div v-if="mods.length>0" v-for="mod in mods" :key="mod.name" @click="toggleMod(mod.name)"
         class="ata-option-big ata-radius-big flex-row align-center justify-space-between bd-dark pv-10 ph-20 gv-5"
         :class="{'bg-main-dark': isSelected(mod.name)}">
             <div class="flex-column">
@@ -70,6 +70,10 @@ const formatInstallDate = (isoString: string): string => {
                 <p class="ata-p ata-font-text">{{mod.enabled ? "Enabled" : "Disabled"}}</p>
             </div>
         </div>
+
+        <div id="empty" v-else class="flex-column align-center justify-center text-center">
+            <h2 class="ata-h2 ata-font-text italic grey">Nothing to select</h2>
+        </div>
     </div>
 </div>
 </template>
@@ -79,5 +83,10 @@ const formatInstallDate = (isoString: string): string => {
 <style scoped lang="scss">
 #input-field {
     border: none
+}
+
+#empty {
+    width: 100%;
+    height: 100%;
 }
 </style>

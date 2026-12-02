@@ -7,6 +7,8 @@
 .bold {font-weight: bold}
 .highlighted {text-shadow: 0 0 4px currentColor}
 
+.italic {font-style: italic}
+
 .ata-h1 {
     @extend %text-ata;
     
