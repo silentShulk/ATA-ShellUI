@@ -18,7 +18,7 @@ or
 gh repo clone silentShulk/ATA-ShellUI -- -b master --recurse-submodules
 ```
 
-## How to work with both front and back
+## How to pull last backend commit
 
 ```cmd
 git submodule update --remote src-tauri/backend
