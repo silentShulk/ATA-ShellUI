@@ -20,13 +20,12 @@ const selectedMods = ref<string[]>([])
 
     <div class="flex-row justify-center align-center">
         <Select v-model="selectedMods" :mods="mods" ></Select>
+        
         <div id="confirm" class="ata-border-solid ata-radius-medium ata-border-small bd-dark pv-20 ph-20 justify-self-end" v-if="selectedMods.length > 0">
             <h1 class="ata-h1 ata-font-text">Uninstall {{selectedMods.length}} mod{{selectedMods.length==1 ? '' : 's'}}?</h1>
-
             <div>
                 
             </div>
-            
             <div class="flex-row gh-10">
                 <button class="ata-btn-medium-big ata-shadow-accent-secondary bg-accent-secondary bd-accent-secondary-dark ata-border-solid">
                     <h1 class="ata-h1 ata-font-icons">delete</h1>

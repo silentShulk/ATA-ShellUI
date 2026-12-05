@@ -67,6 +67,11 @@ function setNewPageName(path: string) {
     transform: scaleX(-1);
 }
 
+.full {
+    width: 100%;
+    height: 100%;
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
 }
