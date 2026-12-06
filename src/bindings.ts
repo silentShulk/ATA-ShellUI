@@ -30,13 +30,17 @@ export type Mod = {
 	name: string,
 	/**  Individual files belonging to the mod (full paths, not the containing folder) */
 	files: string[],
-	/**  Total size of the mod, accounting for all files */
-	size: number,
+	/**
+	 *  Total size of the mod in bytes, accounting for all files
+	 * 
+	 *  Always stored and serialized as raw bytes; any conversion (KB/MB/...) is up to the caller
+	 */
+	size: number | null,
 	/**  Whether the mod is currently active in the game folder */
 	enabled: boolean,
 	/**  Categorises what kind of assets the mod replaces */
 	mod_type: ModType,
-	/**  UTC timestamp of when the mod was installed */
+	/**  Local timestamp of when the mod was installed */
 	install_date: string,
 	/**  Unique identifier derived from the mod's name, type, and install date */
 	uid: string,

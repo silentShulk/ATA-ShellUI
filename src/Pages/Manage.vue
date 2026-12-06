@@ -79,7 +79,7 @@ const toggleMod = async (modName: string) => {
                         :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
                             <div class="flex-row align-center gh-5">
                                 <h3 class="ata-h3 ata-font-icons">download</h3>
-                                <h3 class="ata-h3 ata-font-text">{{mod.size.toFixed(2)}} Mb</h3>
+                                <h3 class="ata-h3 ata-font-text">{{(mod.size/1000000).toFixed(2)}} Mb</h3>
                             </div>
                         </div>
                         <div class="ata-radius-medium ph-5 pv-2"

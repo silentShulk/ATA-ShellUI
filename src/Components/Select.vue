@@ -56,7 +56,7 @@ const formatInstallDate = (isoString: string): string => {
                     <p class="ata-p ata-font-text">-</p>
                     <div class="flex-row gh-5">
                         <p class="ata-p ata-font-icons">download</p>
-                        <p class="ata-p ata-font-text">{{mod.size.toFixed(2)}} Mb</p>
+                        <p class="ata-p ata-font-text">{{(mod.size/1000000).toFixed(2)}} Mb</p>
                     </div>
                     <p class="ata-p ata-font-text">-</p>
                     <div class="flex-row gh-5">

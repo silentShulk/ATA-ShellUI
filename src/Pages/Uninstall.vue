@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { commands, Mod } from '../bindings';
 import Select from '../Components/Select.vue';
 
@@ -9,6 +9,20 @@ onMounted(async () => {
 })
 
 const selectedMods = ref<string[]>([])
+const enabledSelectedMods = computed(() => {
+  const enabled: string[] = []
+  mods.value.forEach((m) => {
+    if (selectedMods.value.includes(m.name) && m.enabled) { enabled.push(m.name) }
+  })
+  return enabled
+})
+const heavySelectedMods = computed(() => {
+  const heavy: string[] = []
+  mods.value.forEach((m) => {
+    if (selectedMods.value.includes(m.name) && m.size/1000000 > 100) { heavy.push(m.name) }
+  })
+  return heavy
+})
 </script>
 
 
@@ -21,10 +35,26 @@ const selectedMods = ref<string[]>([])
     <div class="flex-row justify-center align-center">
         <Select v-model="selectedMods" :mods="mods" ></Select>
         
-        <div id="confirm" class="ata-border-solid ata-radius-medium ata-border-small bd-dark pv-20 ph-20 justify-self-end" v-if="selectedMods.length > 0">
+        <div id="confirm" class="flex-column ata-border-solid ata-radius-medium ata-border-small bd-dark pv-20 ph-20 gv-20 justify-self-end" v-if="selectedMods.length > 0">
             <h1 class="ata-h1 ata-font-text">Uninstall {{selectedMods.length}} mod{{selectedMods.length==1 ? '' : 's'}}?</h1>
-            <div>
-                
+            <div v-if="enabledSelectedMods.length > 0" class="flex-row ata-option-medium ata-radius-medium bg-dark bd-accent-secondary-dark main pv-5 ph-10 justify-space-between align-center">
+                <div class="flex-column">
+                    <h3 class="ata-h3 ata-font-text">{{enabledSelectedMods.length}} mod{{enabledSelectedMods.length > 1 ? 's' : ''}} enabled</h3>
+                    <div class="flex-row gh-5">
+                        <p v-for="esm in enabledSelectedMods" class="ata-p ata-font-text">{{esm}}</p>
+                    </div>
+                </div>
+                <button class="ata-btn-small bg-dark bd-accent-secondary-dark ata-border-solid">
+                    <h3 class="ata-font-icons ata-h3 main">toggle_off</h3>
+                </button>
+            </div>
+            <div v-if="heavySelectedMods.length > 0" class="flex-row ata-option-medium ata-radius-medium bg-dark bd-accent-secondary-dark main pv-5 ph-10 justify-space-between align-center">
+                <div class="flex-column">
+                    <h3 class="ata-h3 ata-font-text">{{heavySelectedMods.length}} heavy mod{{heavySelectedMods.length > 1 ? 's' : ''}}</h3>
+                    <div class="flex-row gh-5">
+                        <p v-for="hsm in heavySelectedMods" class="ata-p ata-font-text">{{hsm}}</p>
+                    </div>
+                </div>
             </div>
             <div class="flex-row gh-10">
                 <button class="ata-btn-medium-big ata-shadow-accent-secondary bg-accent-secondary bd-accent-secondary-dark ata-border-solid">
