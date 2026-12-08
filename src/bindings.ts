@@ -35,7 +35,7 @@ export type Mod = {
 	 * 
 	 *  Always stored and serialized as raw bytes; any conversion (KB/MB/...) is up to the caller
 	 */
-	size: number | null,
+	size: number,
 	/**  Whether the mod is currently active in the game folder */
 	enabled: boolean,
 	/**  Categorises what kind of assets the mod replaces */

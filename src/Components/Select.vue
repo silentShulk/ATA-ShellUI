@@ -66,7 +66,7 @@ const formatInstallDate = (isoString: string): string => {
                 </div>
             </div>
             <div class="flex-row align-center ata-radius-big ata-border-smaller ata-border-solid bd-dark p-5 gh-5">
-                <span class="ata-h3 ata-font-icons accent-tertiary">{{mod.enabled ? "radio_button_checked" : "radio_button_unchecked"}}</span>
+                <span class="ata-h3 ata-font-icons" :class="mod.enabled ? 'accent-tertiary' : 'accent-secondary'">{{mod.enabled ? "radio_button_checked" : "radio_button_unchecked"}}</span>
                 <p class="ata-p ata-font-text">{{mod.enabled ? "Enabled" : "Disabled"}}</p>
             </div>
         </div>
