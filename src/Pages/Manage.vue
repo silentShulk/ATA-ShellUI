@@ -30,6 +30,10 @@ const orderedMods = computed(() => {
   return sortedMods
 })
 
+const filterMods = () => {
+  
+} 
+
 const toggleMod = async (modName: string) => {
   commands.toggleModCommand(modName)
   mods.value = await commands.listModsCommand()
@@ -47,7 +51,7 @@ const toggleMod = async (modName: string) => {
     <div id="mods-filters" class="flex-column gv-20">
         <h2 class="ata-h2 ata-font-text">Filters</h2>
         <div id="filters" class="flex-column gv-20">
-            <input type="text" class="ata-input-text-small-long ata-h3 ata-font-text accent-border main pl-10" placeholder="Search">
+            <input type="text" class="ata-input-text-small-long ata-h3 ata-font-text accent-border main pl-10" placeholder="Search" @input="filterMods">
             <div id="filters-buttons" class="flex-column gv-20">
                 <button v-for="(modType, i) in MOD_TYPES" :key="modType"
                 class="flex-row ata-btn-small-long accent-border gh-10 filter"
