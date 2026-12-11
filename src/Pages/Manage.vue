@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
+import { Fzf } from 'fzf';
 import { commands, MOD_TYPES, type Mod, type ModType } from '../bindings';
 import { getLabelByTipo, getIconaByTipo, getColoreByTipo, getSfondoByTipo, getAccentoByTipo, getAccentoOppostoByTipo } from '../Functions/manage'
 
@@ -13,12 +14,22 @@ onMounted(async () => {
   mods.value = await commands.listModsCommand()
 })
 
+const searchQuery = ref('')
+
+const fzf = computed(() => new Fzf(mods.value, { selector: (mod: Mod) => mod.name }))
+
+const searchedMods = computed<Mod[]>(() => {
+  const query = searchQuery.value.trim()
+  if (!query) return mods.value
+  return fzf.value.find(query).map(result => result.item)
+})
+
 const orderedMods = computed(() => {
   const selected = selectedTypes.value
   const sortedMods: Mod[] = []
   let lastPushedIndex = 0
 
-  for (const mod of mods.value) {
+  for (const mod of searchedMods.value) {
     if (selected.includes(mod.mod_type)) {
       sortedMods.splice(lastPushedIndex, 0, mod)
       lastPushedIndex++
@@ -30,9 +41,9 @@ const orderedMods = computed(() => {
   return sortedMods
 })
 
-const filterMods = () => {
-  
-} 
+const filterMods = (event: Event) => {
+  searchQuery.value = (event.target as HTMLInputElement).value
+}
 
 const toggleMod = async (modName: string) => {
   commands.toggleModCommand(modName)
