@@ -1,12 +1,23 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue';
+import { Fzf } from 'fzf';
 import { type Mod } from '../bindings'
 import { getCortoByTipo } from '../Functions/uninstall';
 
 const props = defineProps<{ mods: Mod[] }>()
 
+const searchQuery = ref('')
+
+const fzf = computed(() => new Fzf(props.mods, { selector: (mod: Mod) => mod.name }))
+
+const filteredMods = computed<Mod[]>(() => {
+  const query = searchQuery.value.trim()
+  if (!query) return props.mods
+  return fzf.value.find(query).map(result => result.item)
+})
+
 const selected = defineModel<string[]>({ default: () => [] })
 
-// HTML
 const isSelected = (name: string) => {
   return selected.value.includes(name)
 }
@@ -37,11 +48,11 @@ const formatInstallDate = (isoString: string): string => {
 <div id="select" class="ata-select-big bg-main bd-accent-dark">
     <div class="ata-input-text-big-select flex-row bg-accent bd-accent-dark align-center gh-10">
         <h1 class="ata-h1 ata-font-icons main">search</h1>
-        <input id="input-field" class="ata-h1 ata-font-text main bg-accent" type="text" placeholder="Search">
+        <input id="input-field" class="ata-h1 ata-font-text main bg-accent" type="text" placeholder="Search" v-model="searchQuery">
     </div>
     
     <div id="mod-list" class="full">
-        <div v-if="mods.length>0" v-for="mod in mods" :key="mod.name" @click="toggleMod(mod.name)"
+        <div v-if="filteredMods.length>0" v-for="mod in filteredMods" :key="mod.name" @click="toggleMod(mod.name)"
         class="ata-option-big ata-radius-big flex-row align-center justify-space-between bd-dark pv-10 ph-20 gv-5"
         :class="{'bg-main-dark': isSelected(mod.name)}">
             <div class="flex-column">
@@ -72,7 +83,7 @@ const formatInstallDate = (isoString: string): string => {
         </div>
 
         <div v-else class="flex-column align-center justify-center text-center full">
-            <h2 class="ata-h2 ata-font-text italic grey">Nothing to select</h2>
+            <h2 class="ata-h2 ata-font-text italic grey">{{ searchQuery.trim() ? 'No matches' : 'Nothing to select' }}</h2>
         </div>
     </div>
 </div>

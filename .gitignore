@@ -25,3 +25,6 @@ dist-ssr
 
 # Windows cargo flags
 .cargo/
+
+# Specta
+src/bindings
