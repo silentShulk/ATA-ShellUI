@@ -23,6 +23,15 @@ const heavySelectedMods = computed(() => {
   })
   return heavy
 })
+
+const uninstallMods = async () => {
+  selectedMods.value.forEach(async (mod) => {
+    commands.uninstallModCommand(mod)
+
+    mods.value = await commands.listModsCommand()
+    selectedMods.value.splice(selectedMods.value.indexOf(mod), 1)
+  })
+}
 </script>
 
 
@@ -62,7 +71,8 @@ const heavySelectedMods = computed(() => {
                     </div>
                 </div>
                 <div class="flex-row gh-10">
-                    <button class="ata-btn-medium-big ata-shadow-accent-secondary bg-accent-secondary bd-accent-secondary-dark ata-border-solid">
+                    <button class="ata-btn-medium-big ata-shadow-accent-secondary bg-accent-secondary bd-accent-secondary-dark ata-border-solid"
+                    @click="uninstallMods()">
                         <h1 class="ata-h1 ata-font-icons">delete</h1>
                         <h1 class="ata-h1 ata-font-text">Uninstall</h1>
                     </button>
