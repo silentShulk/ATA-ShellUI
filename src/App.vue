@@ -42,6 +42,8 @@ function setNewPageName(path: string) {
 
     border-radius: 24px;
     overflow: hidden;
+
+    interpolate-size: allow-keywords;
 }
 
 #router {
@@ -54,6 +56,10 @@ function setNewPageName(path: string) {
     flex: 1;
 }
 
+.flex {
+    flex: 1;
+    min-width: 0;
+}
 .flex-column {
     display: flex;
     flex-direction: column;

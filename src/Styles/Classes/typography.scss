@@ -9,6 +9,13 @@
 
 .italic {font-style: italic}
 
+.ellipse {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100%;
+}
+
 .ata-h1 {
     @extend %text-ata;
     
