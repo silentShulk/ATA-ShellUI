@@ -47,7 +47,9 @@ async function launch_automata() {
     </div>
 </template>
 
-<style lang="scss">
+<style lang="scss" scoped>
+@use '../Styles/Classes/shadows.scss';
+
 #features-grid {
     display: grid;
     
@@ -68,5 +70,11 @@ async function launch_automata() {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -10%);
+
+    transition: box-shadow 0.5s ease;
+
+    &:hover {
+        @extend .ata-shadow-accent-secondary
+    }
 }
 </style>
