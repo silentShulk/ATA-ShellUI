@@ -75,7 +75,7 @@ const toggleMod = async (modName: string) => {
         </div>
     </div>
     
-    <div id="mods-list" class="ata-border-small ata-border-solid align-self-end">
+    <div id="mods-list" class="flex-column ata-border-small ata-border-solid align-self-end">
         <div v-if="orderedMods.length > 0" id="mods-scroll" class="flex-column align-center ata-scrollbar gv-20 pb-20 mt-20">
             <div v-for="mod in orderedMods" :key="mod.uid" @click="toggleMod(mod.name)">
                 <div class="flex-column ata-option-big align-center justify-space-between pv-5 mod"
