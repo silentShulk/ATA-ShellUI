@@ -93,6 +93,9 @@ const formatInstallDate = (isoString: string): string => {
 
 <style scoped lang="scss">
 #input-field {
-    border: none
+    border: none;
+}
+#input-field:focus {
+    outline: none
 }
 </style>
