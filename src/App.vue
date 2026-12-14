@@ -78,6 +78,14 @@ function setNewPageName(path: string) {
     height: 100%;
 }
 
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    outline: none;
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
 }
