@@ -5,7 +5,7 @@ use ata::{
     data::{
         mods::{Mod, Mods}, settings::Settings
     }, features::{
-        installation::install_mod, mod_managing::{list_mods, toggle_mod}, uninstallation::uninstall_mod
+        installation::install, mod_managing::{list_mods, toggle}, uninstallation::uninstall
     }
 };
 
@@ -37,7 +37,7 @@ pub async fn install_mod_command(
     answered_name: String,
     overwrite_flag: bool,
     app: AppHandle,
-) -> Result<Mod, String> {
+) -> Result<Vec<Mod>, String> {
     try_run_blocking(app, move |app| {
         let settings = app.state::<RwLock<Settings>>();
         let settings = settings.read().unwrap();
@@ -45,7 +45,7 @@ pub async fn install_mod_command(
         let mods = app.state::<RwLock<Mods>>();
         let mut mods = mods.write().unwrap();
 
-        install_mod(&mod_archive_path, &answered_name, overwrite_flag, &settings, &mut mods)
+        install(&[&mod_archive_path], &[&answered_name], overwrite_flag, &settings, &mut mods)
     })
     .await
 }
@@ -55,12 +55,12 @@ pub async fn install_mod_command(
 pub async fn uninstall_mod_command(
     mod_name: String,
     app: AppHandle
-) -> Result<Mod, String> {
+) -> Result<Vec<Mod>, String> {
     try_run_blocking(app, move |app| {
         let mods = app.state::<RwLock<Mods>>();
         let mut mods = mods.write().unwrap();
 
-        uninstall_mod(&mod_name, &mut mods)
+        uninstall(&[&mod_name], &mut mods)
     })
     .await
 }
@@ -70,12 +70,12 @@ pub async fn uninstall_mod_command(
 pub async fn toggle_mod_command(
     mod_name: String,
     app: AppHandle
-) -> Result<Mod, String> {
+) -> Result<Vec<Mod>, String> {
     try_run_blocking(app, move |app| {
         let mods = app.state::<RwLock<Mods>>();
         let mut mods = mods.write().unwrap();
 
-        toggle_mod(&mod_name, &mut mods)
+        toggle(&[&mod_name], &mut mods)
     })
     .await
 }
