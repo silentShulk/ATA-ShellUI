@@ -1,4 +1,4 @@
-use std::{error::Error, path::PathBuf, sync::RwLock};
+use std::{error::Error, path::{Path, PathBuf}, sync::RwLock};
 use tauri::{AppHandle, Manager};
 
 use ata::{
@@ -33,19 +33,22 @@ where
 #[tauri::command]
 #[specta::specta]
 pub async fn install_mod_command(
-    mod_archive_path: PathBuf,
-    answered_name: String,
+    mod_archive_paths: Vec<PathBuf>,
+    answered_names: Vec<String>,
     overwrite_flag: bool,
     app: AppHandle,
 ) -> Result<Vec<Mod>, String> {
     try_run_blocking(app, move |app| {
         let settings = app.state::<RwLock<Settings>>();
         let settings = settings.read().unwrap();
-        
+
         let mods = app.state::<RwLock<Mods>>();
         let mut mods = mods.write().unwrap();
 
-        install(&[&mod_archive_path], &[&answered_name], overwrite_flag, &settings, &mut mods)
+        let archive_refs: Vec<&Path> = mod_archive_paths.iter().map(PathBuf::as_path).collect();
+        let name_refs: Vec<&str> = answered_names.iter().map(String::as_str).collect();
+
+        install(&archive_refs, &name_refs, overwrite_flag, &settings, &mut mods)
     })
     .await
 }
@@ -53,14 +56,16 @@ pub async fn install_mod_command(
 #[tauri::command]
 #[specta::specta]
 pub async fn uninstall_mod_command(
-    mod_name: String,
+    mod_names: Vec<String>,
     app: AppHandle
 ) -> Result<Vec<Mod>, String> {
     try_run_blocking(app, move |app| {
         let mods = app.state::<RwLock<Mods>>();
         let mut mods = mods.write().unwrap();
 
-        uninstall(&[&mod_name], &mut mods)
+        let name_refs: Vec<&str> = mod_names.iter().map(String::as_str).collect();
+
+        uninstall(&name_refs, &mut mods)
     })
     .await
 }
@@ -68,14 +73,16 @@ pub async fn uninstall_mod_command(
 #[tauri::command]
 #[specta::specta]
 pub async fn toggle_mod_command(
-    mod_name: String,
+    mod_names: Vec<String>,
     app: AppHandle
 ) -> Result<Vec<Mod>, String> {
     try_run_blocking(app, move |app| {
         let mods = app.state::<RwLock<Mods>>();
         let mut mods = mods.write().unwrap();
 
-        toggle(&[&mod_name], &mut mods)
+        let name_refs: Vec<&str> = mod_names.iter().map(String::as_str).collect();
+
+        toggle(&name_refs, &mut mods)
     })
     .await
 }

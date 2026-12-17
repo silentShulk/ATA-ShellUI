@@ -4,9 +4,9 @@ import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 
 /** Commands */
 export const commands = {
-	installModCommand: (modArchivePath: string, answeredName: string, overwriteFlag: boolean) => typedError<Mod[], string>(__TAURI_INVOKE("install_mod_command", { modArchivePath, answeredName, overwriteFlag })),
-	uninstallModCommand: (modName: string) => typedError<Mod[], string>(__TAURI_INVOKE("uninstall_mod_command", { modName })),
-	toggleModCommand: (modName: string) => typedError<Mod[], string>(__TAURI_INVOKE("toggle_mod_command", { modName })),
+	installModCommand: (modArchivePaths: string[], answeredNames: string[], overwriteFlag: boolean) => typedError<Mod[], string>(__TAURI_INVOKE("install_mod_command", { modArchivePaths, answeredNames, overwriteFlag })),
+	uninstallModCommand: (modNames: string[]) => typedError<Mod[], string>(__TAURI_INVOKE("uninstall_mod_command", { modNames })),
+	toggleModCommand: (modNames: string[]) => typedError<Mod[], string>(__TAURI_INVOKE("toggle_mod_command", { modNames })),
 	listModsCommand: () => __TAURI_INVOKE<Mod[]>("list_mods_command"),
 	updateSettingCommand: (setting: string, value: string) => typedError<Settings_Serialize, string>(__TAURI_INVOKE("update_setting_command", { setting, value })),
 	listSettingsCommand: () => __TAURI_INVOKE<Mod[]>("list_settings_command"),

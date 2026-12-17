@@ -25,14 +25,8 @@ const heavySelectedMods = computed(() => {
 })
 
 const uninstallMods = async () => {
-  for (const name of [...selectedMods.value]) {
-    const result = await commands.uninstallModCommand(name)
-    if (result.status === 'error') {
-      console.error(result.error)
-      continue
-    }
-    selectedMods.value = selectedMods.value.filter((n) => n !== name)
-  }
+  await commands.uninstallModCommand(selectedMods.value)
+  selectedMods.value = []
   mods.value = await commands.listModsCommand()
 }
 </script>
