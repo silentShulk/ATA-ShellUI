@@ -95,7 +95,7 @@ const uninstallMods = async () => {
 
 .confirm-wrapper {
     position: absolute;
-    right: -13px;
+    right: 0px;
 }
 #confirm {
     border-top-right-radius: 0;

@@ -94,7 +94,7 @@ function getName() {
 
 const installationOnGoing = ref(false)
 async function installMod() {
-  commands.installModCommand(modArchive.value, modName.value, false)
+  commands.installModCommand([modArchive.value], [modName.value], false)
   installationOnGoing.value = false
   goTo(3)
 }
