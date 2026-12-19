@@ -46,7 +46,7 @@ const filterMods = (event: Event) => {
 }
 
 const toggleMod = async (modName: string) => {
-  commands.toggleModCommand([modName])
+  await commands.toggleModCommand([modName])
   mods.value = await commands.listModsCommand()
 }
 </script>
