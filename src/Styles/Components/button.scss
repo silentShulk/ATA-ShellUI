@@ -2,6 +2,8 @@
 
 %btn-ata {
     cursor: pointer;
+
+    @extend .ata-border-solid;
 }
 
 .unstyled-btn {
@@ -92,5 +94,16 @@
 
     @extend .ata-border-medium;
     @extend .ata-radius-medium;
+    @extend .justify-start, .align-center;
+}
+.ata-btn-back {
+    @extend %btn-ata;
+
+    width: 40px;
+    height: 40px;
+
+    @extend .ata-shadow-small;
+    @extend .ata-border-small;
+    @extend .ata-radius-small;
     @extend .justify-start, .align-center;
 }
