@@ -27,4 +27,4 @@ dist-ssr
 .cargo/
 
 # Specta
-src/bindings
+src/bindings.ts
