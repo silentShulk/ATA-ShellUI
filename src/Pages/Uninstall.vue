@@ -29,6 +29,13 @@ const uninstallMods = async () => {
   selectedMods.value = []
   mods.value = await commands.listModsCommand()
 }
+
+const toggleMods = async () => {
+  const enabledSet = new Set(enabledSelectedMods.value)
+  await commands.toggleModCommand(enabledSelectedMods.value)
+  mods.value = await commands.listModsCommand()
+  selectedMods.value = selectedMods.value.filter((name) => !enabledSet.has(name))
+}
 </script>
 
 
@@ -54,7 +61,8 @@ const uninstallMods = async () => {
                                 <h3 class="ata-h3 ata-font-text">{{enabledSelectedMods.length}} mod{{enabledSelectedMods.length > 1 ? 's' : ''}} enabled</h3>
                                 <p class="ata-p ata-font-text ellipse" :title="enabledSelectedMods.join(', ')">List: {{ enabledSelectedMods.join(', ') }}</p>
                             </div>
-                            <button class="ata-btn-small bg-dark bd-accent-secondary-dark ata-border-solid">
+                            <button class="ata-btn-small bg-dark bd-accent-secondary-dark ata-border-solid"
+                            @click="toggleMods">
                                 <h3 class="ata-font-icons ata-h3 main">toggle_off</h3>
                             </button>
                         </div>
