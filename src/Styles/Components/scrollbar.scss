@@ -4,7 +4,6 @@ $scrollbar-w: 12px;
 
 .ata-scrollbar {
     scroll-behavior: smooth;
-    padding-left: $scrollbar-w;
 
     &::-webkit-scrollbar {
         width: $scrollbar-w;
