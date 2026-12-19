@@ -46,9 +46,9 @@ const formatInstallDate = (isoString: string): string => {
 
 <template>
 <div id="select" class="ata-select-big bg-main bd-accent-dark">
-    <div class="ata-input-text-big-select flex-row bg-accent bd-accent-dark align-center gh-10">
+    <div class="ata-input-text-big-select flex-row align-center gh-10 bg-accent bd-accent-dark">
         <h1 class="ata-h1 ata-font-icons main">search</h1>
-        <input id="input-field" class="ata-h1 ata-font-text main bg-accent" type="text" placeholder="Search" v-model="searchQuery">
+        <input id="input-field" class="ata-h1 ata-font-text bg-accent main" type="text" placeholder="Search" v-model="searchQuery">
     </div>
     
     <div id="mod-list" class="flex-column">

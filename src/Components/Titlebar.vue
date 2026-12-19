@@ -54,15 +54,15 @@ onMounted(async () => {
 </script>
 
 <template>
-<div id="titlebar" class="align-center">
+<div id="titlebar" class="align-center ph-10">
     <h3 id="page" class="ata-h3 ata-font-text">{{ props.page }}</h3>
 
     <button id="name" class="ata-p ata-font-text unstyled-btn" @click=randomizeTitle()>{{title}}</button>
     
-    <div id="buttons" class="flex-row">
-        <button id="hide" class="ata-h3 ata-font-icons unstyled-btn ata-btn-titlebar" @click="appWindow.minimize()">arrow_drop_down</button>
-        <button id="toggle-maximize" class="ata-h3 ata-font-icons unstyled-btn ata-btn-titlebar" @click="appWindow.toggleMaximize()">expand_content</button>
-        <button id="close" class="ata-h3 ata-font-icons unstyled-btn ata-btn-titlebar" @click="appWindow.close()">close</button>
+    <div id="buttons" class="flex-row justify-end gh-10">
+        <button id="hide" class="ata-h3 ata-font-icons unstyled-btn ata-btn-titlebar bg-accent-tertiary" @click="appWindow.minimize()">arrow_drop_down</button>
+        <button id="toggle-maximize" class="ata-h3 ata-font-icons unstyled-btn ata-btn-titlebar bg-main" @click="appWindow.toggleMaximize()">expand_content</button>
+        <button id="close" class="ata-h3 ata-font-icons unstyled-btn ata-btn-titlebar bg-accent-secondary" @click="appWindow.close()">close</button>
     </div>
 </div>
 </template>
@@ -77,32 +77,10 @@ onMounted(async () => {
     height: 32px;
     
     background: floralwhite;
-
-    margin: 0;
-    padding-left: 10px;
-    padding-right: 10px;
 }
 
-#page {
-    justify-self: left;
-}
 #name {
-    justify-self: center;
     font-style: italic;
     user-select: none;
-}
-#buttons {
-    justify-self: right;
-    gap: 10px;
-}
-
-#hide {
-    background-color: $accent-tertiary;
-}
-#toggle-maximize {
-    background-color: $main;
-}
-#close {
-    background-color: $accent-secondary;
 }
 </style>
