@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { Fzf } from 'fzf';
 import { commands, MOD_TYPES, type Mod, type ModType } from '../bindings';
-import { getLabelByTipo, getIconaByTipo, getColoreByTipo, getSfondoByTipo, getAccentoByTipo, getAccentoOppostoByTipo } from '../Functions/manage'
+import { getLabelByTipo, getIconaByTipo, getColoreByTipo, getSfondoByTipo, getAccentoByTipo, getAccentoOppostoByTipo, removeGamePath } from '../Functions/manage'
 
 const selectedFilters = ref<boolean[]>(MOD_TYPES.map(() => false))
 const selectedTypes = computed<ModType[]>(() =>
@@ -49,6 +49,9 @@ const toggleMod = async (modName: string) => {
   await commands.toggleModCommand([modName])
   mods.value = await commands.listModsCommand()
 }
+
+
+const hoveredMod = ref<Mod>()
 </script>
 
 
@@ -75,41 +78,48 @@ const toggleMod = async (modName: string) => {
         </div>
     </div>
     
-    <div id="mods-list" class="flex-column ata-border-small ata-border-solid align-self-end">
-        <div v-if="orderedMods.length > 0" id="mods-scroll" class="flex-column align-center ata-scrollbar gv-20 pb-20 mt-20">
-            <div v-for="mod in orderedMods" :key="mod.uid" @click="toggleMod(mod.name)">
-                <div class="flex-column ata-option-big align-center justify-space-between pv-5 mod"
-                :class="[mod.enabled ? 'ata-border-solid ata-shadow-big ata-shadow-dark-ts' : 'ata-border-dashed', getSfondoByTipo(mod.mod_type)]"
-                :style="{borderColor: getAccentoByTipo(mod.mod_type), opacity: mod.enabled ? 1 : 0.5}">
-                    <h2 class="ata-h2 ata-font-text" :style="{color: getAccentoByTipo(mod.mod_type)}">{{mod.name}}</h2>
-                    <div class="flex-row gh-10">
-                        <div class="ata-radius-medium ph-5 pv-2"
-                        :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
-                            <div class="flex-row align-center gh-5">
-                                <h3 class="ata-h3 ata-font-icons">files</h3>
-                                <h3 class="ata-h3 ata-font-text">{{mod.files.length}} Files</h3>
+    <div id="mods" class="flex-row gh-20">
+        <div id="mods-list" class="flex-column ata-border-small ata-border-solid align-self-end">
+            <div v-if="orderedMods.length > 0" id="mods-scroll" class="flex-column align-center ata-scrollbar gv-20 pb-20 pt-20 ph-20">
+                <div v-for="mod in orderedMods" :key="mod.uid" @click="toggleMod(mod.name)"
+                @mouseenter="hoveredMod=mod" @mouseleave="hoveredMod=undefined">
+                    <div class="flex-column ata-option-big align-center justify-space-between pv-5 mod"
+                    :class="[mod.enabled ? 'ata-border-solid ata-shadow-big ata-shadow-dark-ts' : 'ata-border-dashed', getSfondoByTipo(mod.mod_type)]"
+                    :style="{borderColor: getAccentoByTipo(mod.mod_type), opacity: mod.enabled ? 1 : 0.5}">
+                        <h2 class="ata-h2 ata-font-text" :style="{color: getAccentoByTipo(mod.mod_type)}">{{mod.name}}</h2>
+                        <div class="flex-row gh-10">
+                            <div class="ata-radius-medium ph-5 pv-2"
+                            :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
+                                <div class="flex-row align-center gh-5">
+                                    <h3 class="ata-h3 ata-font-icons">files</h3>
+                                    <h3 class="ata-h3 ata-font-text">{{mod.files.length}} Files</h3>
+                                </div>
                             </div>
-                        </div>
-                        <div class="ata-radius-medium ph-5 pv-2"
-                        :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
-                            <div class="flex-row align-center gh-5">
-                                <h3 class="ata-h3 ata-font-icons">download</h3>
-                                <h3 class="ata-h3 ata-font-text">{{(mod.size/1000000).toFixed(2)}} Mb</h3>
+                            <div class="ata-radius-medium ph-5 pv-2"
+                            :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
+                                <div class="flex-row align-center gh-5">
+                                    <h3 class="ata-h3 ata-font-icons">download</h3>
+                                    <h3 class="ata-h3 ata-font-text">{{(mod.size/1000000).toFixed(2)}} Mb</h3>
+                                </div>
                             </div>
-                        </div>
-                        <div class="ata-radius-medium ph-5 pv-2"
-                        :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
-                            <div class="flex-row align-center gh-5">
-                                <h3 class="ata-h3 ata-font-icons">calendar_today</h3>
-                                <h3 class="ata-h3 ata-font-text">{{mod.install_date.split('T')[0]}}</h3>
+                            <div class="ata-radius-medium ph-5 pv-2"
+                            :style="{background: getAccentoByTipo(mod.mod_type), color: getAccentoOppostoByTipo(mod.mod_type)}">
+                                <div class="flex-row align-center gh-5">
+                                    <h3 class="ata-h3 ata-font-icons">calendar_today</h3>
+                                    <h3 class="ata-h3 ata-font-text">{{mod.install_date.split('T')[0]}}</h3>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div v-else class="flex-column align-center justify-center text-center full">
+                <h2 class="ata-h2 ata-font-text italic grey">No mods installed</h2>
+            </div>
         </div>
-        <div v-else class="flex-column align-center justify-center text-center full">
-            <h2 class="ata-h2 ata-font-text italic grey">No mods installed</h2>
+    
+        <div id="mod-details" v-if="hoveredMod">
+            <p v-for="f in hoveredMod?.files" class="ata-p ata-font-text">{{removeGamePath(f)}}</p>
         </div>
     </div>
 </div>
@@ -123,7 +133,6 @@ const toggleMod = async (modName: string) => {
 }
 
 #mods-list {
-    width: 560px;
     height: 580px;
 
     border-radius: 48px 48px 0 0;
@@ -136,7 +145,7 @@ const toggleMod = async (modName: string) => {
 #mods-scroll {
     flex: 1;
     min-height: 0;
-    overflow-y: scroll;
+    overflow-y: auto;
     overflow-x: hidden;
 
     &::-webkit-scrollbar-track {

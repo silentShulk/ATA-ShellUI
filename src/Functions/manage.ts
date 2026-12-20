@@ -63,3 +63,7 @@ export const getAccentoOppostoByTipo = (tipo: ModType) => {
     case "ReshadePreset": return "var(--light)";
   }
 }
+
+export const removeGamePath = (path: string) => {
+  return path.split('/').slice(9).join('/')
+}
