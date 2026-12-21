@@ -133,6 +133,7 @@ const hoveredMod = ref<Mod>()
 }
 
 #mods-list {
+    min-width: 540px;
     height: 580px;
 
     border-radius: 48px 48px 0 0;
