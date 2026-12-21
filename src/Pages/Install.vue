@@ -144,7 +144,7 @@ async function installMod() {
                     <div v-else-if="i==1 && steps[i] === StepProgress.Doing" class="flex-column align-self-center p-10 step-content">
                         <h2 class="ata-h2 ata-font-text mb-20">Will be used for filtering and uninstalling</h2>
                         <div class="gv-10 flex-column">
-                            <input type="text" :value="modName" @input="onNameInput" @change="getName"
+                            <input id="mod-name" type="text" :value="modName" @input="onNameInput" @change="getName"
                                     class="ata-input-text-small ata-h2 accent-border main" placeholder="Name">
                             <button v-if="nameSelected" class="ata-btn-small dark-tertiary-border" @click="goTo(i+1)">
                                 <h3 class="ata-h3 ata-font-icons accent-tertiary">check</h3>

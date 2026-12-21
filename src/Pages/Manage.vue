@@ -65,7 +65,7 @@ const hoveredMod = ref<Mod>()
     <div id="mods-filters" class="flex-column gv-20">
         <h2 class="ata-h2 ata-font-text">Filters</h2>
         <div id="filters" class="flex-column gv-20">
-            <input type="text" class="ata-input-text-small-long ata-h3 ata-font-text accent-border main pl-10" placeholder="Search" @input="filterMods">
+            <input id="filter-input" type="text" class="ata-input-text-small-long ata-h3 ata-font-text accent-border main pl-10" placeholder="Search" @input="filterMods">
             <div id="filters-buttons" class="flex-column gv-20">
                 <button v-for="(modType, i) in MOD_TYPES" :key="modType"
                 class="flex-row ata-btn-small-long accent-border gh-10 filter"
@@ -133,7 +133,7 @@ const hoveredMod = ref<Mod>()
 }
 
 #mods-list {
-    min-width: 540px;
+    min-width: 560px;
     height: 580px;
 
     border-radius: 48px 48px 0 0;
