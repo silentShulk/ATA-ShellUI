@@ -52,7 +52,7 @@ const formatInstallDate = (isoString: string): string => {
     </div>
     
     <div id="mod-list" class="flex-column">
-        <div v-if="props.mods.length > 0" id="mods-scroll" class="flex-column ata-scrollbar">
+        <div v-if="props.mods.length > 0" id="mods-scroll" class="flex-column">
             <div v-if="filteredMods.length>0" v-for="mod in filteredMods" :key="mod.name" @click="toggleMod(mod.name)"
             class="ata-option-big ata-radius-big flex-row align-center justify-space-between bd-dark pv-10 ph-20 gv-5"
             :class="{'bg-main-dark': isSelected(mod.name)}">
@@ -113,8 +113,13 @@ const formatInstallDate = (isoString: string): string => {
     overflow-y: scroll;
     overflow-x: hidden;
 
-    &::-webkit-scrollbar-track {
-        background: transparent;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        width: 0;
+        height: 0;
     }
 }
 </style>

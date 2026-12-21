@@ -80,7 +80,7 @@ const hoveredMod = ref<Mod>()
     
     <div id="mods" class="flex-row gh-20">
         <div id="mods-list" class="flex-column ata-border-small ata-border-solid align-self-end">
-            <div v-if="orderedMods.length > 0" id="mods-scroll" class="flex-column align-center ata-scrollbar gv-20 pb-20 pt-20 ph-20">
+            <div v-if="orderedMods.length > 0" id="mods-scroll" class="flex-column align-center gv-20 pb-20 pt-20 ph-20">
                 <div v-for="mod in orderedMods" :key="mod.uid" @click="toggleMod(mod.name)"
                 @mouseenter="hoveredMod=mod" @mouseleave="hoveredMod=undefined">
                     <div class="flex-column ata-option-big align-center justify-space-between pv-5 mod"
@@ -149,9 +149,13 @@ const hoveredMod = ref<Mod>()
     overflow-y: auto;
     overflow-x: hidden;
 
-    &::-webkit-scrollbar-track {
-        background: transparent;
-        margin-top: 30px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        width: 0;
+        height: 0;
     }
 }
 
