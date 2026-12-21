@@ -107,7 +107,7 @@ async function installMod() {
     <h1 class="ata-h1 ata-font-text">Install</h1>
 </div>
 
-<div id="content" class="flex-row justify-space-between">
+<div id="content" class="flex-row justify-center gh-40">
     <div id="installation-steps" class="flex-column justify-space-between">
         <template v-for="(title, i) in titles" :key="i">
             <button @click="if (steps[i] == StepProgress.Done) goTo(i);" class="unstyled-btn">
