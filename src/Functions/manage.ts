@@ -1,4 +1,5 @@
 import { type ModType } from "../bindings";
+import { sep } from '@tauri-apps/api/path'
 
 export const getLabelByTipo = (tipo: ModType) => {
   if (tipo != "DLL") { return tipo.split(/(?=[A-Z])/)[0] }
@@ -65,5 +66,7 @@ export const getAccentoOppostoByTipo = (tipo: ModType) => {
 }
 
 export const removeGamePath = (path: string) => {
-  return path.split('/').slice(9).join('/')
+  const parts = path.split(sep())
+  const gameIndex = parts.indexOf('NieRAutomata')
+  return gameIndex !== -1 ? parts.slice(gameIndex + 1).join(sep()) : path
 }
