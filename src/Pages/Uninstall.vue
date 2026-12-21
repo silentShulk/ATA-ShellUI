@@ -45,13 +45,13 @@ const toggleMods = async () => {
     <h1 class="ata-h1 ata-font-text">Uninstall</h1>
 </div>
 
-<div id="content" class="flex-row justify-center align-center">
+<div id="content" class="flex-row justify-center">
     <div class="select-holder" :class="{ shifted: selectedMods.length > 0 }">
         <Select v-model="selectedMods" :mods="mods"></Select>
     </div>
 
     <Transition name="slide">
-        <div v-if="selectedMods.length > 0" class="confirm-wrapper">
+        <div v-if="selectedMods.length > 0" class="confirm-wrapper align-self-center">
             <div id="confirm" class="flex-column ata-border-solid ata-radius-medium ata-border-small bd-dark pv-20 ph-20 gv-20">
                 <h1 class="ata-h1 ata-font-text">Uninstall {{selectedMods.length}} mod{{selectedMods.length==1 ? '' : 's'}}?</h1>
                 <div id="warnings" class="flex-column gv-10 align-center">
