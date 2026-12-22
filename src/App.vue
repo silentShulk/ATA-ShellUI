@@ -30,9 +30,9 @@ function setNewPageName(path: string) {
 <div id="root" class="flex-column">
     <Titlebar data-tauri-drag-region :page="page"/>
     <main id="router" class="flex-column p-10 gv-20">
-        <button v-if="page != 'Home'" 
-        id="btn-back" class="ata-btn-back accent-border ata-shadow-dark-ts"
-        @click="router.back()">
+        <button id="btn-back" v-if="page != 'Home'"
+            class="ata-btn-back accent-border ata-shadow-dark-ts"
+            @click="router.back()">
             <h3 class="ata-h3 ata-font-icons main">arrow_back_ios</h3>
         </button>
         <RouterView />

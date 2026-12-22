@@ -48,17 +48,18 @@ const formatInstallDate = (isoString: string): string => {
 <div id="select" class="ata-select-big bg-main bd-accent-dark">
     <div class="ata-input-text-big-select flex-row align-center gh-10 bg-accent bd-accent-dark">
         <h1 class="ata-h1 ata-font-icons main">search</h1>
-        <input id="input-field" class="ata-h1 ata-font-text bg-accent main" type="text" placeholder="Search" v-model="searchQuery">
+        <input id="input-field" type="text" placeholder="Search" v-model="searchQuery" class="ata-h1 ata-font-text bg-accent main">
     </div>
     
     <div id="mod-list" class="flex-column">
-        <div v-if="props.mods.length > 0" id="mods-scroll" class="flex-column">
-            <div v-if="filteredMods.length>0" v-for="mod in filteredMods" :key="mod.name" @click="toggleMod(mod.name)"
-            class="ata-option-big ata-radius-big flex-row align-center justify-space-between bd-dark pv-10 ph-20 gv-5"
-            :class="{'bg-main-dark': isSelected(mod.name)}">
+        <div id="mods-scroll" v-if="props.mods.length > 0" class="flex-column">
+            <div v-if="filteredMods.length>0" v-for="mod in filteredMods" :key="mod.name"
+                class="ata-option-big flex-row align-center justify-space-between pv-10 ph-20 gv-5 ata-radius-big bd-dark"
+                :class="{'bg-main-dark': isSelected(mod.name)}"
+                @click="toggleMod(mod.name)">
                 <div class="flex-column">
                     <h2 class="ata-h2 ata-font-text">{{mod.name}}</h2>
-                    <div class="flex-row gh-5 align-baseline">
+                    <div class="flex-row align-baseline gh-5">
                         <h3 class="ata-h3 ata-font-text">{{getCortoByTipo(mod.mod_type)}}</h3>
                         <h3 class="ata-h3 ata-font-text">-</h3>
                         <div class="flex-row gh-5">
@@ -77,13 +78,13 @@ const formatInstallDate = (isoString: string): string => {
                         </div>
                     </div>
                 </div>
-                <div class="flex-row align-center ata-radius-big ata-border-smaller ata-border-solid bd-dark p-5 gh-5">
+                <div class="flex-row align-center p-5 gh-5 ata-radius-big ata-border-smaller ata-border-solid bd-dark">
                     <span class="ata-h3 ata-font-icons" :class="mod.enabled ? 'accent-tertiary' : 'accent-secondary'">{{mod.enabled ? "radio_button_checked" : "radio_button_unchecked"}}</span>
                     <p class="ata-p ata-font-text">{{mod.enabled ? "Enabled" : "Disabled"}}</p>
                 </div>
             </div>
     
-            <div v-else class="flex-column align-center justify-center text-center full">
+            <div v-else class="full flex-column align-center justify-center text-center">
                 <h2 class="ata-h2 ata-font-text italic grey">{{ searchQuery.trim() ? 'No matches' : 'Nothing to select' }}</h2>
             </div>
         </div>

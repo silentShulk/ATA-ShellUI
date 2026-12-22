@@ -107,17 +107,17 @@ async function installMod() {
     <h1 class="ata-h1 ata-font-text">Install</h1>
 </div>
 
-<div id="content" class="flex-row gh-40 justify-space-between ph-10">
+<div id="content" class="flex-row justify-space-between gh-40 ph-10">
     <div id="installation-steps" class="flex-column justify-space-between">
         <template v-for="(title, i) in titles" :key="i">
-            <button @click="if (steps[i] == StepProgress.Done) goTo(i);" class="unstyled-btn">
+            <button class="unstyled-btn" @click="if (steps[i] == StepProgress.Done) goTo(i);">
                     <div class="flex-row">
                         <h1 class="ata-h1 ata-font-icons"
                             :class="isActive(i) ? 'accent-tertiary' : 'accent-secondary'">
                             {{"counter_" + (i+1)}}
                         </h1>
                         <h2 v-if="steps[i] == StepProgress.Doing || steps[steps.length-1] == StepProgress.Done"
-                        class="ata-h2 ata-font-text align-self-center ml-10">
+                            class="ata-h2 ata-font-text align-self-center ml-10">
                             {{title}}
                         </h2>
                     </div>
@@ -128,11 +128,11 @@ async function installMod() {
                     :style="{ height: lineHeight(i) }">
                 </div>
                 <Transition name="grow">
-                    <div v-if="i==0 && steps[i] === StepProgress.Doing" class="flex-column align-self-center p-10 step-content">
+                    <div v-if="i==0 && steps[i] === StepProgress.Doing" class="step-content flex-column align-self-center p-10">
                         <h2 class="ata-h2 ata-font-text mb-20">Extensions: .zip/.7z/.rar</h2>
-                        <div class="gv-10 flex-column">
-                            <button class="ata-btn-medium-small accent-border flex-column"
-                            @click="getArchive">
+                        <div class="flex-column gv-10">
+                            <button class="ata-btn-medium-small flex-column accent-border"
+                                @click="getArchive">
                                 <h3 class="ata-h3 ata-font-icons main">drive_folder_upload</h3>
                                 <h3 class="ata-h3 ata-font-text main">Select</h3>
                             </button>
@@ -141,17 +141,18 @@ async function installMod() {
                             </button>
                         </div>
                     </div>
-                    <div v-else-if="i==1 && steps[i] === StepProgress.Doing" class="flex-column align-self-center p-10 step-content">
+                    <div v-else-if="i==1 && steps[i] === StepProgress.Doing" class="step-content flex-column align-self-center p-10">
                         <h2 class="ata-h2 ata-font-text mb-20">Will be used for filtering and uninstalling</h2>
-                        <div class="gv-10 flex-column">
-                            <input id="mod-name" type="text" :value="modName" @input="onNameInput" @change="getName"
-                                    class="ata-input-text-small ata-h2 accent-border main" placeholder="Name">
+                        <div class="flex-column gv-10">
+                            <input id="mod-name" type="text" placeholder="Name"
+                                class="ata-input-text-small ata-h2 accent-border main"
+                                :value="modName" @input="onNameInput" @change="getName">
                             <button v-if="nameSelected" class="ata-btn-small dark-tertiary-border" @click="goTo(i+1)">
                                 <h3 class="ata-h3 ata-font-icons accent-tertiary">check</h3>
                             </button>
                         </div>
                     </div>
-                    <div v-else-if="i==2 && steps[i] === StepProgress.Doing" class="flex-column align-self-center p-10 step-content justify-center">
+                    <div v-else-if="i==2 && steps[i] === StepProgress.Doing" class="step-content flex-column align-self-center justify-center p-10">
                         <Transition name="swap" mode="out-in">
                             <div v-if="!installationOnGoing" key="confirm">
                                 <h2 class="ata-h2 ata-font-text mb-20">Install "{{modName}}"?</h2>
@@ -170,7 +171,7 @@ async function installMod() {
         </template>
     </div>
 
-    <Console class="accent-border" :inputs="stepsInputs" :logs="stepsLogs"/>
+    <Console :inputs="stepsInputs" :logs="stepsLogs" class="accent-border"/>
 </div>
 </template>
 
